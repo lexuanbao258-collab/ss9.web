@@ -1,0 +1,65 @@
+### Bài 1 + 2: Tạo phòng ban hợp lệ
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "Phòng Nhân sự",
+  "description": "Quản lý tuyển dụng và hồ sơ nhân viên"
+}
+
+### Bài 2: Tên phòng ban quá ngắn -> 400
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "IT",
+  "description": "Quản lý hệ thống"
+}
+
+### Bài 3: Tạo nhân viên hợp lệ (sửa departmentId theo dữ liệu thực tế)
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Văn An",
+  "email": "an@gmail.com",
+  "phone": "0912345678",
+  "salary": 8000000,
+  "departmentId": 1
+}
+
+### Bài 3: Sai số điện thoại -> 400
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Trần Văn Bình",
+  "email": "binh@gmail.com",
+  "phone": "12345",
+  "salary": 9000000,
+  "departmentId": 1
+}
+
+### Bài 4: Department không tồn tại -> 404
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Trần Văn Bình",
+  "email": "binh@gmail.com",
+  "phone": "0356789123",
+  "salary": 9000000,
+  "departmentId": 999
+}
+
+### Bài 4: Email bị trùng -> 409
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Trần Văn Bình",
+  "email": "an@gmail.com",
+  "phone": "0356789123",
+  "salary": 9000000,
+  "departmentId": 1
+}
